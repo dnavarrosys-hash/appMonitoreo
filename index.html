@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Monitoreo: Carrito IoT</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Cargamos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Enlace a nuestra hoja de estilos personalizada -->
+    <link rel="stylesheet" href="monitoreo-style.css">
+</head>
+<!-- h-screen y overflow-hidden para bloquear el scroll de la ventana -->
+<body class="h-screen w-screen overflow-hidden bg-[#dceee5] flex flex-col">
+
+    <!-- Navbar: Fijo (flex-none) -->
+    <nav class="bg-[#70c399] text-white py-2 px-4 shadow-md flex-none z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-lg font-bold">App de Monitoreo</h1>
+            <a href="index.html" class="text-sm font-semibold hover:underline">App de Control</a>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal: Ocupa todo el espacio restante -->
+    <main class="flex-grow w-full h-full p-3 lg:p-4 flex flex-col gap-4 overflow-hidden">
+
+        <!-- Sección 1: Estatus Actual (Fijo arriba) -->
+        <div class="flex-none">
+            <h2 class="text-lg font-bold text-gray-700 mb-2">Estatus Actual</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Card: Movimiento -->
+                <div class="bg-white p-4 rounded-xl shadow-md flex flex-col justify-center">
+                    <h3 class="text-xs font-medium text-gray-500 mb-1">Último Estatus Movimiento</h3>
+                    <!-- Texto grande para fácil lectura -->
+                    <p id="status-movimiento" class="text-2xl font-bold text-gray-900 truncate">Cargando...</p>
+                </div>
+
+                <!-- Card: Obstáculo -->
+                <div class="bg-[#f7f4c5] p-4 rounded-xl shadow-md flex flex-col justify-center">
+                    <h3 class="text-xs font-medium text-gray-600 mb-1">Último Estatus Obstáculo</h3>
+                    <p id="status-obstaculo" class="text-2xl font-bold text-gray-900 truncate">Cargando...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 2: Registros Recientes (Ocupa el resto del espacio) -->
+        <!-- min-h-0 es crucial para que el scroll interno funcione en flexbox -->
+        <div class="flex-grow flex flex-col min-h-0">
+            <h2 class="text-lg font-bold text-gray-700 mb-2 flex-none">Registros Recientes</h2>
+            
+            <!-- Grid de columnas que ocupa el 100% del alto disponible -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 h-full">
+
+                <!-- Columna: Secuencias -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col h-full">
+                    <div class="bg-[#b36dff] text-white p-3 flex-none">
+                        <h3 class="text-sm font-bold">Últimas Secuencias</h3>
+                    </div>
+                    <!-- La lista es la que hace scroll, no la tarjeta -->
+                    <ul id="lista-secuencias" class="p-2 space-y-2 overflow-y-auto flex-grow">
+                        <li class="loading-placeholder">Cargando...</li>
+                    </ul>
+                </div>
+
+                <!-- Columna: Movimientos -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col h-full">
+                    <div class="bg-[#70c399] text-white p-3 flex-none">
+                        <h3 class="text-sm font-bold">Últimos Movimientos</h3>
+                    </div>
+                    <ul id="lista-movimientos" class="p-2 space-y-2 overflow-y-auto flex-grow">
+                        <li class="loading-placeholder">Cargando...</li>
+                    </ul>
+                </div>
+
+                <!-- Columna: Obstáculos -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col h-full">
+                    <div class="bg-[#FFC200] text-white p-3 flex-none">
+                        <h3 class="text-sm font-bold">Últimos Obstáculos</h3>
+                    </div>
+                    <ul id="lista-obstaculos" class="p-2 space-y-2 overflow-y-auto flex-grow">
+                        <li class="loading-placeholder">Cargando...</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer: Delgado y fijo al fondo -->
+    <footer class="bg-[#70c399] text-white p-1 text-center shadow-inner text-xs flex-none">
+        <p class="font-semibold">Daniela Navarro Ordoñez</p>
+    </footer>
+
+    <!-- Script -->
+    <script src="monitoreo-script.js" defer></script>
+</body>
+</html>
